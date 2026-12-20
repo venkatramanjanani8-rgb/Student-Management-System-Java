@@ -72,22 +72,22 @@ http://localhost:8080
 ## Screenshots
 
 ### Dashboard
-![Dashboard](screenshots/Dashboard.png)
+![Dashboard](screenshot/Dashboard.png)
 
 ### Student List
-![Student List](screenshots/Student_List.png)
+![Student List](screenshot/Student_List.png)
 
 ### Add Student
-![Add Student](screenshots/Add_Student.png)
+![Add Student](screenshot/Add_Student.png)
 
 ### Edit Student
-![Edit Student](screenshots/Edit_Student.png)
+![Edit Student](screenshot/Edit_Student.png)
 
 ### Search Student
-![Search Student](screenshots/Search_Student.png)
+![Search Student](screenshot/Search_Student.png)
 
 ### Delete Student
-![Delete Student](screenshots/Delete_Student.png)
+![Delete Student](screenshot/Delete_Student.png)
 
 ## Internship Details
 - **Organization:** CODTECH IT Solutions
