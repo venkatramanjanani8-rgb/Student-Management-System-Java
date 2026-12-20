@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Error')}"></head>
+<body>
+<div class="app-shell">
+    <div th:replace="~{fragments/layout :: sidebar(${activePage})}"></div>
+
+    <div class="main-wrapper">
+        <header th:replace="~{fragments/layout :: topbar('Error')}"></header>
+
+        <main class="content">
+            <section class="card">
+                <div class="empty-state">
+                    <div class="mono" style="font-size:32px; font-weight:700; color:var(--primary); margin-bottom:8px;"
+                         th:text="${statusCode} ?: 'Error'">404</div>
+                    <h3 th:text="${errorTitle} ?: 'Page Not Found'">Page Not Found</h3>
+                    <p th:text="${errorMessage} ?: 'The requested resource could not be found.'">The requested resource could not be found.</p>
+                    <a th:href="@{/}" class="btn btn-primary">Return to Dashboard</a>
+                </div>
+            </section>
+        </main>
+    </div>
+</div>
+<script th:src="@{/js/app.js}"></script>
+</body>
+</html>

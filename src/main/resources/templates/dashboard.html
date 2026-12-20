@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Dashboard')}"></head>
+<body>
+<div class="app-shell">
+    <div th:replace="~{fragments/layout :: sidebar(${activePage})}"></div>
+
+    <div class="main-wrapper">
+        <header th:replace="~{fragments/layout :: topbar(${pageTitle})}"></header>
+
+        <main class="content">
+            <div class="page-header">
+                <div>
+                    <h1 class="page-title">Academic Overview</h1>
+                    <p class="page-subtitle">Student enrollment summary and status distribution across engineering departments.</p>
+                </div>
+                <div class="quick-actions">
+                    <a th:href="@{/students}" class="btn btn-secondary">View All Students</a>
+                    <a th:href="@{/students/add}" class="btn btn-primary">Add New Student</a>
+                </div>
+            </div>
+
+            <!-- KPI Statistics -->
+            <section class="kpi-grid" aria-label="Student statistics">
+                <div class="kpi-card tint-blue">
+                    <div class="kpi-label">Total Students</div>
+                    <div class="kpi-value tabular" th:text="${stats.totalStudents}">0</div>
+                    <div class="kpi-meta">Registered records in database</div>
+                </div>
+                <div class="kpi-card tint-green">
+                    <div class="kpi-label">Active Students</div>
+                    <div class="kpi-value tabular" th:text="${stats.activeStudents}">0</div>
+                    <div class="kpi-meta" th:text="${stats.activePercent} + '% of total students'">0% of total students</div>
+                </div>
+                <div class="kpi-card tint-purple">
+                    <div class="kpi-label">Graduated Students</div>
+                    <div class="kpi-value tabular" th:text="${stats.graduatedStudents}">0</div>
+                    <div class="kpi-meta" th:text="${stats.graduatedPercent} + '% of total students'">0% of total students</div>
+                </div>
+                <div class="kpi-card tint-orange">
+                    <div class="kpi-label">Students on Hold</div>
+                    <div class="kpi-value tabular" th:text="${stats.onHoldStudents}">0</div>
+                    <div class="kpi-meta" th:text="${stats.onHoldPercent} + '% of total students'">0% of total students</div>
+                </div>
+            </section>
+
+            <!-- Charts & Department Breakdown -->
+            <section class="dashboard-grid">
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <h2 class="card-title">Student Status Overview</h2>
+                            <div class="card-subtitle">Live distribution across Active, Graduated, and On Hold records</div>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="chart-layout">
+                            <div class="donut-wrapper">
+                                <svg id="statusDonutChart" width="190" height="190" viewBox="0 0 190 190"
+                                     th:data-active="${stats.activeStudents}"
+                                     th:data-graduated="${stats.graduatedStudents}"
+                                     th:data-hold="${stats.onHoldStudents}"
+                                     aria-label="Student status distribution chart"></svg>
+                                <div class="donut-center">
+                                    <span class="donut-center-value tabular" th:text="${stats.totalStudents}">0</span>
+                                    <span class="donut-center-label">Total</span>
+                                </div>
+                            </div>
+                            <div class="chart-legend">
+                                <div class="legend-row">
+                                    <span class="legend-left"><span class="legend-swatch swatch-active"></span>Active</span>
+                                    <strong class="tabular" th:text="${stats.activeStudents} + ' (' + ${stats.activePercent} + '%)'">0</strong>
+                                </div>
+                                <div class="legend-row">
+                                    <span class="legend-left"><span class="legend-swatch swatch-graduated"></span>Graduated</span>
+                                    <strong class="tabular" th:text="${stats.graduatedStudents} + ' (' + ${stats.graduatedPercent} + '%)'">0</strong>
+                                </div>
+                                <div class="legend-row">
+                                    <span class="legend-left"><span class="legend-swatch swatch-hold"></span>On Hold</span>
+                                    <strong class="tabular" th:text="${stats.onHoldStudents} + ' (' + ${stats.onHoldPercent} + '%)'">0</strong>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <h2 class="card-title">Enrollment by Department</h2>
+                            <div class="card-subtitle">Distribution across five academic departments</div>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="dept-list">
+                            <div th:each="entry : ${stats.departmentCounts}">
+                                <div class="dept-item-head">
+                                    <span th:text="${entry.key}">Department Name</span>
+                                    <strong class="tabular" th:text="${entry.value}">0</strong>
+                                </div>
+                                <div class="dept-bar-track">
+                                    <div class="dept-bar-fill"
+                                         th:style="'width:' + (${stats.totalStudents == 0} ? 0 : (${entry.value * 100.0 / stats.totalStudents})) + '%'"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Recently Added Students -->
+            <section class="card">
+                <div class="card-header">
+                    <div>
+                        <h2 class="card-title">Recently Added Students</h2>
+                        <div class="card-subtitle">Latest 5 student records saved to H2 Database</div>
+                    </div>
+                    <a th:href="@{/students}" class="btn btn-secondary btn-sm">View All</a>
+                </div>
+                <div class="table-responsive" th:if="${!recentStudents.isEmpty()}">
+                    <table>
+                        <thead>
+                        <tr>
+                            <th>Student ID</th>
+                            <th>Student Name</th>
+                            <th>Department</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr th:each="student : ${recentStudents}">
+                            <td class="mono" th:text="${student.studentId}">STU-2026-0001</td>
+                            <td class="student-name-cell" th:text="${student.fullName}">Aarav Sharma</td>
+                            <td th:text="${student.department.fullName}">Computer Science and Engineering</td>
+                            <td>
+                                <span class="status-label"
+                                      th:classappend="${student.status.cssClass}"
+                                      th:text="${student.status.displayName}">Active</span>
+                            </td>
+                            <td>
+                                <a th:href="@{/students/{id}(id=${student.id})}" class="btn btn-ghost btn-sm">View Profile</a>
+                            </td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="empty-state" th:if="${recentStudents.isEmpty()}">
+                    <h3>No student records yet</h3>
+                    <p>Add your first student to populate the dashboard statistics and recent activity table.</p>
+                    <a th:href="@{/students/add}" class="btn btn-primary">Add First Student</a>
+                </div>
+            </section>
+        </main>
+    </div>
+</div>
+<script th:src="@{/js/app.js}"></script>
+</body>
+</html>

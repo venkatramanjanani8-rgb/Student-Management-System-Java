@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head(${student.fullName})}"></head>
+<body>
+<div class="app-shell">
+    <div th:replace="~{fragments/layout :: sidebar(${activePage})}"></div>
+
+    <div class="main-wrapper">
+        <header th:replace="~{fragments/layout :: topbar(${pageTitle})}"></header>
+
+        <main class="content">
+            <div class="page-header">
+                <div>
+                    <h1 class="page-title">Student Profile</h1>
+                    <p class="page-subtitle">Complete academic, contact, and enrollment details.</p>
+                </div>
+                <div class="quick-actions">
+                    <a th:href="@{/students}" class="btn btn-secondary">Back to Students</a>
+                    <a th:href="@{/students/{id}/edit(id=${student.id})}" class="btn btn-primary">Edit Profile</a>
+                    <button type="button" class="btn btn-danger"
+                            th:data-delete-url="@{/students/{id}/delete(id=${student.id})}"
+                            th:data-student-name="${student.fullName}">
+                        Delete
+                    </button>
+                </div>
+            </div>
+
+            <div th:if="${successMessage}" class="alert alert-success" role="status">
+                <span th:text="${successMessage}">Updated successfully.</span>
+                <button type="button" class="alert-close" data-alert-close aria-label="Dismiss">&times;</button>
+            </div>
+
+            <section class="card" style="margin-bottom:20px;">
+                <div class="card-body">
+                    <div class="profile-header">
+                        <div class="profile-identity">
+                            <div class="avatar-circle" th:text="${student.initials}">AS</div>
+                            <div>
+                                <h2 style="font-size:20px;" th:text="${student.fullName}">Aarav Sharma</h2>
+                                <div style="font-size:13px; color:var(--text-muted); margin-top:4px;">
+                                    <span class="mono" th:text="${student.studentId}">STU-2026-0001</span>
+                                    <span> · </span>
+                                    <span th:text="${student.department.fullName}">Computer Science and Engineering</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
+                            <span class="status-label"
+                                  th:classappend="${student.status.cssClass}"
+                                  th:text="${student.status.displayName}">Active</span>
+
+                            <form th:action="@{/students/{id}/status(id=${student.id})}" method="post" style="display:flex; gap:8px;">
+                                <select name="status" class="form-control" style="height:36px; width:140px;" aria-label="Change status">
+                                    <option th:each="st : ${statuses}"
+                                            th:value="${st.name()}"
+                                            th:text="${st.displayName}"
+                                            th:selected="${student.status == st}"></option>
+                                </select>
+                                <button type="submit" class="btn btn-secondary btn-sm">Update Status</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="dashboard-grid">
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">Academic Details</h2>
+                    </div>
+                    <div class="card-body detail-grid">
+                        <div>
+                            <div class="detail-label">Student ID</div>
+                            <div class="detail-value mono" th:text="${student.studentId}">STU-2026-0001</div>
+                        </div>
+                        <div>
+                            <div class="detail-label">Department</div>
+                            <div class="detail-value" th:text="${student.department.fullName}">Computer Science</div>
+                        </div>
+                        <div>
+                            <div class="detail-label">Course / Program</div>
+                            <div class="detail-value" th:text="${student.course}">B.Tech Computer Science</div>
+                        </div>
+                        <div>
+                            <div class="detail-label">Year of Study</div>
+                            <div class="detail-value" th:text="${student.yearOfStudy}">3rd Year</div>
+                        </div>
+                        <div>
+                            <div class="detail-label">Date of Admission</div>
+                            <div class="detail-value tabular" th:text="${#temporals.format(student.dateOfAdmission, 'dd MMMM yyyy')}">05 August 2024</div>
+                        </div>
+                        <div>
+                            <div class="detail-label">Current Status</div>
+                            <div class="detail-value" th:text="${student.status.displayName}">Active</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">Contact &amp; Guardian Details</h2>
+                    </div>
+                    <div class="card-body detail-grid">
+                        <div>
+                            <div class="detail-label">Email Address</div>
+                            <div class="detail-value" th:text="${student.email}">aarav@college.edu</div>
+                        </div>
+                        <div>
+                            <div class="detail-label">Phone Number</div>
+                            <div class="detail-value tabular" th:text="${student.phone}">+91 98765 43210</div>
+                        </div>
+                        <div>
+                            <div class="detail-label">Guardian Name</div>
+                            <div class="detail-value" th:text="${#strings.isEmpty(student.guardianName) ? 'Not provided' : student.guardianName}">Rajesh Sharma</div>
+                        </div>
+                        <div>
+                            <div class="detail-label">Guardian Phone</div>
+                            <div class="detail-value tabular" th:text="${#strings.isEmpty(student.guardianPhone) ? 'Not provided' : student.guardianPhone}">+91 98765 11001</div>
+                        </div>
+                        <div style="grid-column: 1 / -1;">
+                            <div class="detail-label">Residential Address</div>
+                            <div class="detail-value" th:text="${#strings.isEmpty(student.address) ? 'Not provided' : student.address}">Bengaluru, Karnataka</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+</div>
+
+<div th:replace="~{fragments/layout :: deleteModal}"></div>
+<script th:src="@{/js/app.js}"></script>
+</body>
+</html>

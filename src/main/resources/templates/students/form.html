@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head(${isEdit} ? 'Edit Student' : 'Add Student')}"></head>
+<body>
+<div class="app-shell">
+    <div th:replace="~{fragments/layout :: sidebar(${activePage})}"></div>
+
+    <div class="main-wrapper">
+        <header th:replace="~{fragments/layout :: topbar(${pageTitle})}"></header>
+
+        <main class="content">
+            <div class="page-header">
+                <div>
+                    <h1 class="page-title" th:text="${isEdit} ? 'Edit Student Record' : 'Add New Student'">Add New Student</h1>
+                    <p class="page-subtitle" th:text="${isEdit} ? 'Update student contact, course, or status details.' : 'Student ID is generated automatically upon saving.'">
+                        Student ID is generated automatically upon saving.
+                    </p>
+                </div>
+                <a th:href="@{/students}" class="btn btn-secondary">Back to Students</a>
+            </div>
+
+            <section class="card">
+                <div class="card-header">
+                    <h2 class="card-title">Student Information Form</h2>
+                </div>
+                <div class="card-body">
+                    <form th:action="${isEdit} ? @{/students/{id}/edit(id=${student.id})} : @{/students/add}"
+                          th:object="${student}" method="post" novalidate>
+
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="studentId">Student ID (Auto-Generated)</label>
+                                <input id="studentId" type="text" th:field="*{studentId}" class="form-control mono" readonly>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="status">Student Status *</label>
+                                <select id="status" th:field="*{status}" class="form-control" required>
+                                    <option th:each="st : ${statuses}"
+                                            th:value="${st.name()}"
+                                            th:text="${st.displayName}"></option>
+                                </select>
+                                <span class="field-error" th:if="${#fields.hasErrors('status')}" th:errors="*{status}"></span>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="fullName">Full Name *</label>
+                                <input id="fullName" type="text" th:field="*{fullName}" class="form-control" placeholder="e.g., Aarav Sharma" required>
+                                <span class="field-error" th:if="${#fields.hasErrors('fullName')}" th:errors="*{fullName}"></span>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="email">Email Address *</label>
+                                <input id="email" type="email" th:field="*{email}" class="form-control" placeholder="e.g., aarav.sharma@college.edu" required>
+                                <span class="field-error" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></span>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="phone">Phone Number *</label>
+                                <input id="phone" type="tel" th:field="*{phone}" class="form-control" placeholder="e.g., +91 98765 43210" required>
+                                <span class="field-error" th:if="${#fields.hasErrors('phone')}" th:errors="*{phone}"></span>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="dateOfAdmission">Date of Admission *</label>
+                                <input id="dateOfAdmission" type="date" th:field="*{dateOfAdmission}" class="form-control" required>
+                                <span class="field-error" th:if="${#fields.hasErrors('dateOfAdmission')}" th:errors="*{dateOfAdmission}"></span>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="department">Department *</label>
+                                <select id="department" th:field="*{department}" class="form-control" required>
+                                    <option value="">Select department</option>
+                                    <option th:each="dept : ${departments}"
+                                            th:value="${dept.name()}"
+                                            th:text="${dept.fullName}"></option>
+                                </select>
+                                <span class="field-error" th:if="${#fields.hasErrors('department')}" th:errors="*{department}"></span>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="yearOfStudy">Year of Study *</label>
+                                <select id="yearOfStudy" th:field="*{yearOfStudy}" class="form-control" required>
+                                    <option value="">Select academic year</option>
+                                    <option th:each="yr : ${yearsOfStudy}"
+                                            th:value="${yr}"
+                                            th:text="${yr}"></option>
+                                </select>
+                                <span class="field-error" th:if="${#fields.hasErrors('yearOfStudy')}" th:errors="*{yearOfStudy}"></span>
+                            </div>
+
+                            <div class="form-group full-width">
+                                <label for="course">Course / Program *</label>
+                                <input id="course" type="text" th:field="*{course}" class="form-control" placeholder="e.g., B.Tech Computer Science" required>
+                                <span class="field-error" th:if="${#fields.hasErrors('course')}" th:errors="*{course}"></span>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="guardianName">Guardian Name</label>
+                                <input id="guardianName" type="text" th:field="*{guardianName}" class="form-control" placeholder="Parent or guardian name">
+                                <span class="field-error" th:if="${#fields.hasErrors('guardianName')}" th:errors="*{guardianName}"></span>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="guardianPhone">Guardian Phone</label>
+                                <input id="guardianPhone" type="tel" th:field="*{guardianPhone}" class="form-control" placeholder="e.g., +91 98765 11001">
+                                <span class="field-error" th:if="${#fields.hasErrors('guardianPhone')}" th:errors="*{guardianPhone}"></span>
+                            </div>
+
+                            <div class="form-group full-width">
+                                <label for="address">Residential Address</label>
+                                <textarea id="address" rows="3" th:field="*{address}" class="form-control" placeholder="Street, city, and state"></textarea>
+                                <span class="field-error" th:if="${#fields.hasErrors('address')}" th:errors="*{address}"></span>
+                            </div>
+                        </div>
+
+                        <div class="form-actions">
+                            <a th:href="@{/students}" class="btn btn-secondary">Cancel</a>
+                            <button type="submit" class="btn btn-primary" th:text="${isEdit} ? 'Save Changes' : 'Create Student'">Create Student</button>
+                        </div>
+                    </form>
+                </div>
+            </section>
+        </main>
+    </div>
+</div>
+<script th:src="@{/js/app.js}"></script>
+</body>
+</html>

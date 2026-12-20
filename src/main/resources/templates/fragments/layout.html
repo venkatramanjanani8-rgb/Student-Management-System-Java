@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:fragment="head(title)">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${title} + ' — Student Management System'">Student Management System</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+
+<div th:fragment="sidebar(activePage)">
+    <div id="sidebarOverlay" class="sidebar-overlay"></div>
+    <aside id="appSidebar" class="sidebar" aria-label="Main navigation">
+        <a th:href="@{/}" class="sidebar-brand">
+            <div class="brand-mark">SM</div>
+            <div>
+                <div class="brand-title">Student Portal</div>
+                <div class="brand-subtitle">CODTECH IT Solutions</div>
+            </div>
+        </a>
+
+        <nav class="sidebar-nav">
+            <div class="nav-section-label">Administration</div>
+            <a th:href="@{/}" class="nav-link" th:classappend="${activePage == 'dashboard'} ? 'active'">
+                Dashboard
+            </a>
+            <a th:href="@{/students}" class="nav-link" th:classappend="${activePage == 'students'} ? 'active'">
+                Student Management
+            </a>
+            <a th:href="@{/students/add}" class="nav-link" th:classappend="${activePage == 'add'} ? 'active'">
+                Add Student
+            </a>
+
+            <div class="nav-section-label">Information</div>
+            <a th:href="@{/about}" class="nav-link" th:classappend="${activePage == 'about'} ? 'active'">
+                About Project
+            </a>
+            <a href="/h2-console" target="_blank" rel="noopener noreferrer" class="nav-link">
+                H2 Database Console
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            Java 17 · Spring Boot · H2
+        </div>
+    </aside>
+</div>
+
+<header th:fragment="topbar(pageTitle)" class="topbar">
+    <div class="topbar-left">
+        <button id="menuToggleBtn" class="menu-toggle" type="button" aria-label="Toggle navigation menu">
+            &#9776;
+        </button>
+        <div class="breadcrumb">
+            <span>Student Portal</span>
+            <span>/</span>
+            <strong th:text="${pageTitle}">Dashboard</strong>
+        </div>
+    </div>
+
+    <div class="topbar-actions">
+        <form th:action="@{/students}" method="get" class="topbar-search" role="search">
+            <input type="text" name="keyword" placeholder="Search name, ID, or email..." aria-label="Search students">
+        </form>
+        <a th:href="@{/students/add}" class="btn btn-primary btn-sm">Add Student</a>
+    </div>
+</header>
+
+<div th:fragment="deleteModal" id="deleteConfirmModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="deleteModalTitle">
+    <div class="modal">
+        <h3 id="deleteModalTitle">Delete Student Record</h3>
+        <p>
+            Are you sure you want to permanently remove <strong id="deleteStudentName">this student</strong> from the database?
+            This action cannot be undone.
+        </p>
+        <form id="deleteConfirmForm" method="post" action="/students/0/delete">
+            <div class="modal-actions">
+                <button id="cancelDeleteBtn" type="button" class="btn btn-secondary">Cancel</button>
+                <button type="submit" class="btn btn-danger">Confirm Delete</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('About Project')}"></head>
+<body>
+<div class="app-shell">
+    <div th:replace="~{fragments/layout :: sidebar(${activePage})}"></div>
+
+    <div class="main-wrapper">
+        <header th:replace="~{fragments/layout :: topbar(${pageTitle})}"></header>
+
+        <main class="content">
+            <div class="page-header">
+                <div>
+                    <h1 class="page-title">About This Project</h1>
+                    <p class="page-subtitle">CODTECH IT Solutions Java Full-Stack Internship Project</p>
+                </div>
+                <a th:href="@{/students}" class="btn btn-primary">Open Student Directory</a>
+            </div>
+
+            <section class="dashboard-grid">
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">Project Overview</h2>
+                    </div>
+                    <div class="card-body">
+                        <p style="margin-top:0; color:var(--text-secondary); font-size:14px;">
+                            This Student Management System is a database-backed Java web application built with
+                            <strong>Java 17</strong>, <strong>Spring Boot</strong>, <strong>Thymeleaf</strong>,
+                            <strong>Spring Data JPA</strong>, and a persistent file-based <strong>H2 Database</strong>.
+                            It streamlines academic record keeping without complex attendance modules, focusing instead
+                            on reliable CRUD workflows, search and filtering, validation, and simple lifecycle statuses
+                            (Active, Graduated, and On Hold).
+                        </p>
+                        <div class="detail-grid" style="margin-top:20px;">
+                            <div>
+                                <div class="detail-label">Organization</div>
+                                <div class="detail-value">CODTECH IT Solutions</div>
+                            </div>
+                            <div>
+                                <div class="detail-label">Current Records</div>
+                                <div class="detail-value tabular" th:text="${stats.totalStudents} + ' Students'">0 Students</div>
+                            </div>
+                            <div>
+                                <div class="detail-label">Backend Framework</div>
+                                <div class="detail-value">Java 17 · Spring Boot 3.3.5</div>
+                            </div>
+                            <div>
+                                <div class="detail-label">Template Engine</div>
+                                <div class="detail-value">Thymeleaf + Custom CSS</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">Local H2 Console Details</h2>
+                    </div>
+                    <div class="card-body">
+                        <div class="detail-grid" style="grid-template-columns:1fr;">
+                            <div>
+                                <div class="detail-label">Console URL</div>
+                                <div class="detail-value mono">http://localhost:8080/h2-console</div>
+                            </div>
+                            <div>
+                                <div class="detail-label">JDBC URL</div>
+                                <div class="detail-value mono">jdbc:h2:file:./data/studentdb</div>
+                            </div>
+                            <div>
+                                <div class="detail-label">Username</div>
+                                <div class="detail-value mono">sa</div>
+                            </div>
+                            <div>
+                                <div class="detail-label">Password</div>
+                                <div class="detail-value">(Leave blank)</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+</div>
+<script th:src="@{/js/app.js}"></script>
+</body>
+</html>
